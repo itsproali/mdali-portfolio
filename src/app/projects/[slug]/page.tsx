@@ -60,7 +60,9 @@ export default async function ProjectPage({ params }: Props) {
         headline: `${project.title} — ${project.kind}`,
         description: project.tagline,
         url,
-        image: project.thumbnail ?? `${siteConfig.url}/opengraph-image`,
+        image: project.thumbnail
+          ? new URL(project.thumbnail, siteConfig.url).href
+          : `${siteConfig.url}/opengraph-image`,
         dateCreated: project.year.slice(0, 4),
         inLanguage: "en",
         keywords: project.stack.join(", "),
